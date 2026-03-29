@@ -1,0 +1,12 @@
+@if (toast.state(); as t) {
+  <div
+    class="toast"
+    [class.toast--error]="t.variant === 'error'"
+    [class.toast--info]="t.variant === 'info'"
+    role="alert"
+    aria-live="assertive"
+  >
+    <span class="toast__msg">{{ t.message }}</span>
+    <button type="button" class="toast__close" (click)="onDismiss()" aria-label="Cerrar">×</button>
+  </div>
+}

@@ -1,0 +1,59 @@
+<section class="crear-reserva">
+  <header class="crear-reserva__header">
+    <h1>Nueva reserva</h1>
+    <a routerLink="/reservas" class="enlace-volver">← Volver al listado</a>
+  </header>
+
+  <form class="formulario" [formGroup]="form" (ngSubmit)="enviar()">
+    <div class="campo">
+      <label for="nombreCliente">Nombre del cliente</label>
+      <input
+        id="nombreCliente"
+        type="text"
+        formControlName="nombreCliente"
+        autocomplete="name"
+        maxlength="100"
+        placeholder="Ej. María García"
+      />
+      @if (campoInvalido('nombreCliente')) {
+        <span class="campo__error">El nombre del cliente es obligatorio.</span>
+      }
+    </div>
+
+    <div class="fila">
+      <div class="campo">
+        <label for="fecha">Fecha</label>
+        <input id="fecha" type="date" formControlName="fecha" />
+        @if (campoInvalido('fecha')) {
+          <span class="campo__error">La fecha es obligatoria.</span>
+        }
+      </div>
+      <div class="campo">
+        <label for="hora">Hora</label>
+        <input id="hora" type="time" formControlName="hora" step="60" />
+        @if (campoInvalido('hora')) {
+          <span class="campo__error">La hora es obligatoria.</span>
+        }
+      </div>
+    </div>
+
+    <div class="campo">
+      <label for="servicio">Servicio</label>
+      <select id="servicio" formControlName="servicio">
+        <option value="" disabled>Seleccione un servicio</option>
+        @for (s of servicios; track s) {
+          <option [value]="s">{{ s }}</option>
+        }
+      </select>
+      @if (campoInvalido('servicio')) {
+        <span class="campo__error">Debe elegir un servicio.</span>
+      }
+    </div>
+
+    <div class="acciones">
+      <button type="submit" class="btn btn--primary" [disabled]="enviando">
+        {{ enviando ? 'Guardando…' : 'Guardar reserva' }}
+      </button>
+    </div>
+  </form>
+</section>

@@ -1,0 +1,65 @@
+<section class="lista-reservas">
+  <header class="lista-reservas__header">
+    <h1>Reservas</h1>
+    <div class="lista-reservas__acciones">
+      <a routerLink="/crear-reserva" class="btn btn--primary">Nueva reserva</a>
+      <button type="button" class="btn btn--secondary" (click)="cargar()" [disabled]="cargando()">
+        Actualizar
+      </button>
+    </div>
+  </header>
+
+  @if (error()) {
+    <p class="mensaje mensaje--error" role="alert">{{ error() }}</p>
+  }
+
+  @if (cargando()) {
+    <p class="mensaje">Cargando…</p>
+  } @else if (reservas().length === 0) {
+    <p class="mensaje">No hay reservas registradas.</p>
+  } @else {
+    <div class="tabla-wrap">
+      <table class="tabla">
+        <thead>
+          <tr>
+            <th scope="col">Cliente</th>
+            <th scope="col">Fecha</th>
+            <th scope="col">Hora</th>
+            <th scope="col">Servicio</th>
+            <th scope="col">Estado</th>
+            <th scope="col">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (r of reservas(); track r.id) {
+            <tr>
+              <td>{{ r.customerName }}</td>
+              <td>{{ r.date }}</td>
+              <td>{{ r.time }}</td>
+              <td>{{ r.service }}</td>
+              <td>
+                <span class="estado" [class.estado--cancelada]="r.status === 'CANCELED'">
+                  {{ r.status === 'CANCELED' ? 'Cancelada' : 'Activa' }}
+                </span>
+              </td>
+              <td>
+                @if (puedeCancelar(r)) {
+                  <button
+                    type="button"
+                    class="btn btn--danger"
+                    (click)="cancelar(r.id)"
+                    [disabled]="cancelandoId() === r.id"
+                  >
+                    {{ cancelandoId() === r.id ? 'Cancelando…' : 'Cancelar' }}
+                  </button>
+                } @else {
+                  <span class="sin-accion">—</span>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>
